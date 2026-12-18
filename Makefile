@@ -7,29 +7,6 @@ PWD  := $(shell pwd)
 obj-m += ring_minus_one.o
 ring_minus_one-objs := main.o vmexit.o svm_dump.o npt_walk.o svm_trace.o svm_engine.o tsc_stealth.o svm_chardev.o svm_ghost.o svm_asm.o svm_spoof.o svm_npt_hook.o svm_decode.o svm_npf.o
 
-# ─── Sertleştirilmiş Derleyici Bayrakları ───
-# -Werror           : Tüm uyarılar hata olarak ele alınır
-# -Wall             : Tüm standart uyarılar (zaten kernel default)
-# -Wextra           : Ekstra uyarılar
-# -Wno-unused-parameter : Kernel callback'leri kullanılmayan parametre alabilir
-# -Wimplicit-fallthrough : switch-case'de break eksikliği
-# -Wformat=2        : printf format string güvenliği
-# -Wcast-align      : Hizalama uyumsuz cast'ler
-# -Wpointer-arith   : void* aritmetiği (undefined behavior)
-# -Wshadow          : İç scope'da dış değişken gölgeleme
-# -Wstack-usage=1024: Fonksiyon başına max stack kullanımı (triple fault önleme)
-# -Wframe-larger-than=768 : Stack frame boyutu limiti
-# -Wvla             : Variable-Length Array yasağı (stack taşması riski)
-# -Wundef           : Tanımsız makro kullanımı uyarısı
-# -Wstrict-prototypes : Prototipsiz fonksiyon yasağı
-# -Wmissing-prototypes : Eksik prototip uyarısı
-# -Wredundant-decls : Gereksiz tekrar deklarasyon
-# -Wnull-dereference : NULL pointer dereference tespiti (GCC 12+)
-# -Warray-bounds=2  : Dizi sınırları kontrolü (buffer overflow tespiti)
-# -Wshift-overflow=2: Bit shift taşması kontrolü
-# -Wlogical-op      : Şüpheli mantıksal operatör kullanımı
-# -Wduplicated-cond : Tekrarlanan if koşulları
-# -Wjump-misses-init: goto'nun değişken init'ini atlaması
 
 ccflags-y += -Werror
 ccflags-y += -Wextra -Wno-unused-parameter
